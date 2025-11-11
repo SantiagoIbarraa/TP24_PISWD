@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad 24 - Web3</title>
+    
+    <style>
+        /* Estilos inspirados en la estética Web3 (Dark Mode + Verde Neón) */
+        
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+
+        body {
+            background-color: #1a1a1a; /* Fondo oscuro */
+            color: #e0e0e0; /* Texto claro */
+            font-family: 'Roboto Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .container {
+            border: 1px solid #00ff9f; /* Borde verde "tech" */
+            border-radius: 12px;
+            padding: 40px;
+            background-color: #242424;
+            box-shadow: 0 0 20px rgba(0, 255, 159, 0.2);
+        }
+
+        h1 {
+            color: #00ff9f; /* Título en verde */
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.5;
+            max-width: 500px;
+        }
+
+        /* Estilo del botón */
+        #connectButton {
+            background-color: #00ff9f; /* Fondo verde */
+            color: #1a1a1a; /* Texto oscuro */
+            font-family: 'Roboto Mono', monospace;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 28px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        #connectButton:hover {
+            background-color: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 255, 159, 0.5);
+        }
+
+        /* Estilo del mensaje de estado */
+        #status {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #ffffff;
+            font-weight: 700;
+            /* Para que la dirección de la wallet no se desborde */
+            word-wrap: break-word;
+            min-height: 20px; /* Evita que el layout "salte" */
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Actividad 24: Conexión Web3</h1>
+        
+        <p>
+            Esta página es una demostración para la Actividad 24.
+            El objetivo es implementar la conexión con una wallet de Ethereum
+            (como MetaMask) usando JavaScript.
+        </p>
+        
+        <button id="connectButton">Conectar Wallet</button>
+        
+        <p id="status"></p> <p class="footer">
+            Hecho por: Santiago Ibarra
+        </p>
+    </div>
+
+    <script>
+        document.getElementById("connectButton").addEventListener("click", async () => {
+            const statusElement = document.getElementById("status");
+            try {
+                // 1. Verifica si MetaMask (window.ethereum) está presente
+                if (window.ethereum) {
+                    
+                    statusElement.innerText = "Conectando...";
+
+                    // 2. Pide al usuario que conecte sus cuentas
+                    const accounts = await window.ethereum.request({ 
+                        method: "eth_requestAccounts" 
+                    });
+                    
+                    // 3. Muestra la cuenta conectada (la primera del array)
+                    statusElement.innerText = "Wallet conectada: " + accounts[0];
+
+                } else {
+                    // Si no se encuentra window.ethereum
+                    statusElement.innerText = "MetaMask no está instalada. Por favor, instalala para continuar.";
+                }
+            } catch (err) {
+                // Manejo de errores (ej. si el usuario rechaza la conexión)
+                console.error(err);
+                statusElement.innerText = "Error al conectar la wallet. (" + err.message + ")";
+            }
+        });
+    </script>
+
+</body>
+</html>
